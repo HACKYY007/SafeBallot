@@ -1,0 +1,237 @@
+:root {
+  --bg1: #fff3e8;
+  --bg2: #fde2c5;
+  --bg3: #f9d6d5;
+  --card: #fffdf8;
+  --text: #1f2933;
+  --accent: #c44536;
+  --accent2: #f08a5d;
+  --soft: #ffe9d6;
+  --border: #f1c9ae;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", "Lucida Sans Unicode", "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 10% 10%, rgba(240, 138, 93, 0.2), transparent 40%),
+    radial-gradient(circle at 85% 20%, rgba(196, 69, 54, 0.15), transparent 35%),
+    linear-gradient(140deg, var(--bg1), var(--bg2) 55%, var(--bg3));
+  min-height: 100vh;
+}
+
+.layout {
+  max-width: 1000px;
+  margin: 32px auto;
+  padding: 16px;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.layout-admin {
+  max-width: 1120px;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.hero {
+  border-radius: 18px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  box-shadow: 0 14px 30px rgba(123, 62, 36, 0.12);
+}
+
+.hero h1 {
+  margin: 0 0 8px;
+}
+
+.hero p {
+  margin: 0 0 12px;
+}
+
+.hero-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hero-pills span {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hero-user {
+  background: linear-gradient(120deg, #ffe8d6, #ffd4bf 55%, #ffc6a3);
+}
+
+.hero-admin {
+  background: linear-gradient(120deg, #ffe3db, #ffd0ca 55%, #ffc1b8);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 14px 30px rgba(123, 62, 36, 0.12);
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.tab {
+  width: auto;
+  min-width: 140px;
+  margin: 0;
+  background: #ffe3cc;
+  color: #5c2f1f;
+}
+
+.tab.active {
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  color: #fff;
+}
+
+.hidden {
+  display: none;
+}
+
+.step {
+  background: #fff6ed;
+  border: 1px solid #f3cfb6;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.step h3 {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+label {
+  display: block;
+  margin: 8px 0 4px;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea,
+button {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  border: 1px solid #efbf9e;
+  font-size: 14px;
+}
+
+button {
+  border: 0;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(0.97);
+}
+
+button.secondary {
+  background: var(--soft);
+  color: #5c2f1f;
+  border: 1px solid #efbf9e;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  gap: 8px;
+}
+
+.admin-actions {
+  grid-template-columns: 1fr 1fr;
+}
+
+.stats {
+  background: #fff3e6;
+  border: 1px solid #f1c9ae;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.request-item {
+  border: 1px solid #f1c9ae;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 8px;
+  background: #fff9f3;
+}
+
+.request-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+pre {
+  white-space: pre-wrap;
+  background: #fff6ed;
+  border: 1px solid #f3cfb6;
+  border-radius: 10px;
+  padding: 12px;
+  min-height: 85px;
+}
+
+.result {
+  padding: 10px;
+  border-bottom: 1px solid #eef3ff;
+}
+
+.chooser {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.chooser-card {
+  display: block;
+  text-decoration: none;
+  color: var(--text);
+  border: 1px solid #efbf9e;
+  background: #fff7ef;
+  border-radius: 14px;
+  padding: 16px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.chooser-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(123, 62, 36, 0.12);
+}
+
+.chooser-card h2 {
+  margin: 0 0 6px;
+}
+
+.chooser-card p {
+  margin: 0;
+}

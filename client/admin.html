@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SafeBallot - Admin</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="admin-page">
+  <main class="layout layout-admin">
+    <section class="card">
+      <h2>SafeBallot</h2>
+
+      <div id="adminLoginBox">
+        <label>Admin Username</label>
+        <input id="adminUsername" placeholder="admin" />
+
+        <label>Admin Password</label>
+        <input id="adminPassword" type="password" placeholder="password" />
+
+        <button id="adminLogin">Login</button>
+      </div>
+
+      <div id="adminDashboard" class="hidden">
+        <h3>Admin Panel</h3>
+
+        <div class="tabs">
+          <button class="tab active" data-admin-view-btn="overview">Dashboard</button>
+          <button class="tab" data-admin-view-btn="candidates">Candidates</button>
+          <button class="tab" data-admin-view-btn="requests">Voter Requests</button>
+          <button class="tab" data-admin-view-btn="voters">Registered Voters</button>
+          <button class="tab" data-admin-view-btn="voting">Voting Control</button>
+        </div>
+
+        <div id="adminViewOverview" class="step admin-view">
+          <h4>Dashboard</h4>
+          <button id="adminRefresh" class="secondary">Refresh Dashboard</button>
+          <div id="adminStats" class="stats"></div>
+        </div>
+
+        <div id="adminViewCandidates" class="step admin-view hidden">
+          <h4>Candidate Management</h4>
+          <label>New Candidate Name</label>
+          <input id="newCandidateName" placeholder="Enter candidate name" />
+          <button id="addCandidate">Add Candidate</button>
+
+          <label>Remove Candidate</label>
+          <select id="removeCandidateId"></select>
+          <button id="removeCandidate" class="secondary">Remove Candidate</button>
+        </div>
+
+        <div id="adminViewRequests" class="step admin-view hidden">
+          <h4>Pending Registration Requests</h4>
+          <button id="refreshRequests" class="secondary">Refresh Requests</button>
+          <div id="pendingRequests"></div>
+        </div>
+
+        <div id="adminViewVoters" class="step admin-view hidden">
+          <h4>Registered Voters</h4>
+          <button id="refreshRegisteredVoters" class="secondary">Refresh Registered Voters</button>
+          <div id="registeredVoters"></div>
+        </div>
+
+        <div id="adminViewVoting" class="step admin-view hidden">
+          <h4>Voting Control</h4>
+          <div class="row admin-actions">
+            <button id="openVoting">Open Voting</button>
+            <button id="closeVoting">Close Voting</button>
+          </div>
+        </div>
+
+        <button id="adminLogout" class="secondary">Logout</button>
+      </div>
+
+      <pre id="adminStatus"></pre>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

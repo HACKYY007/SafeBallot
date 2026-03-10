@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SafeBallot - User</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="user-page">
+  <main class="layout">
+    <section class="card">
+      <h2>SafeBallot</h2>
+      <p id="votingState">Voting status: checking...</p>
+
+      <div id="userStepLogin" class="step">
+        <h3>Step 1: Student Login</h3>
+        <label>Register Number</label>
+        <input id="registerNumber" placeholder="23CSE001" />
+
+        <div class="row">
+          <button id="sendOtp">Send OTP</button>
+          <select id="channel">
+            <option value="email">Email</option>
+          <option value="sms">SMS</option>
+        </select>
+      </div>
+
+        <hr />
+        <h4>Not Registered?</h4>
+        <p>Submit details for admin approval.</p>
+        <label>Name</label>
+        <input id="requestName" placeholder="Your full name" />
+        <label>Email</label>
+        <input id="requestEmail" placeholder="you@example.com" />
+        <label>Mobile (optional)</label>
+        <input id="requestMobile" placeholder="+91..." />
+        <button id="submitRegistrationRequest" class="secondary">Request Approval</button>
+      </div>
+
+      <div id="userStepOtp" class="step hidden">
+        <h3>Step 2: OTP Verification</h3>
+        <label>OTP</label>
+        <input id="otp" placeholder="6-digit OTP" />
+        <button id="verifyOtp">Verify OTP</button>
+        <button id="backToLogin" class="secondary">Back</button>
+      </div>
+
+      <div id="userStepVote" class="step hidden">
+        <h3>Step 3: Voting Area</h3>
+        <label>Candidate</label>
+        <select id="candidate"></select>
+
+        <button id="castVote">Cast Vote (Easy Mode)</button>
+        <button id="userLogout" class="secondary">Logout</button>
+      </div>
+
+      <pre id="userStatus"></pre>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="user.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SafeBallot Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="home-page">
+  <main class="layout">
+    <section class="hero full">
+      <h1>SafeBallot Access Portal</h1>
+      <p>Select the page you want to open.</p>
+    </section>
+
+    <section class="card chooser">
+      <a id="userLink" class="chooser-card" href="/user">
+        <h2>User Portal</h2>
+        <p>Register number, OTP verification, and vote casting.</p>
+      </a>
+
+      <a id="adminLink" class="chooser-card" href="/admin">
+        <h2>Admin Portal</h2>
+        <p>Candidate setup, voter approvals, and election control.</p>
+      </a>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const key = params.get("k");
+      if (!key) return;
+      document.getElementById("userLink").href = `/user?k=${encodeURIComponent(key)}`;
+      document.getElementById("adminLink").href = `/admin?k=${encodeURIComponent(key)}`;
+    })();
+  </script>
+</body>
+</html>
